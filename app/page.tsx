@@ -1,5 +1,7 @@
 import { nomComplet, profil } from "@/lib/profil";
 import ShareButton from "./components/ShareButton";
+import ShareSheet from "./components/ShareSheet";
+import Logo from "./components/Logo";
 import QrCode from "./components/QrCode";
 import InstallPrompt from "./components/InstallPrompt";
 
@@ -76,7 +78,14 @@ export default function Page() {
           <div className="tag">
             <b>{profil.entreprise}</b> · {profil.ville}
           </div>
-          <ShareButton className="share-top" titre={titrePartage} texte={textePartage} />
+          <ShareSheet
+            nom={nomComplet}
+            poste={profil.poste}
+            entreprise={`${profil.entreprise} · ${profil.pays}`}
+            photo={profil.photo}
+            titre={titrePartage}
+            texte={textePartage}
+          />
         </div>
         <svg className="wave" viewBox="0 0 440 90" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0 52 C 110 10, 230 96, 440 30 L440 90 L0 90 Z" fill="#FBE3D9" />
@@ -87,12 +96,7 @@ export default function Page() {
       <div className="avatar">
         <img src={profil.photo} alt={`Photo de ${nomComplet}`} width={600} height={600} />
       </div>
-      <div className="logo" aria-label={`${profil.entreprise} ${profil.pays}`}>
-        <div>
-          <strong>{profil.entreprise}</strong>
-          <small>{profil.pays}</small>
-        </div>
-      </div>
+      <Logo className="logo" />
 
       {/* Identité */}
       <div className="identity">

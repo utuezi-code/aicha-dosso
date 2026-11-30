@@ -5,8 +5,8 @@ voit le profil et peut appeler, écrire sur WhatsApp, envoyer un e-mail, enregis
 contact, ou **partager la carte** (bouton « Partager » en haut).
 
 ## Ce que fait l'application
-- **Bouton Partager en haut** : ouvre le menu de partage du téléphone (WhatsApp, SMS, e-mail…) ;
-  sur ordinateur, copie le lien.
+- **Bouton Partager en haut** : ouvre une carte avec un grand QR code à faire scanner, et les boutons
+  *Envoyer le lien* (menu de partage du téléphone), *Copier le lien* et *Télécharger* (image PNG du QR code).
 - **Installable** : sur Android, un bandeau « Installer » apparaît ; sur iPhone, il explique
   *Partager → Sur l'écran d'accueil*. La carte s'ouvre alors en plein écran, avec la photo comme icône.
 - **Fonctionne hors ligne** une fois ouverte (service worker `public/sw.js`).
@@ -17,6 +17,9 @@ contact, ou **partager la carte** (bouton « Partager » en haut).
 ## Modifier les infos
 Tout est dans **`lib/profil.ts`** (nom, poste, téléphones, e-mail, « À propos »…).
 La page, la fiche contact et l'application installée se mettent à jour ensemble.
+
+Logo VITIB : déposer le fichier **`public/logo-vitib.png`** (fond transparent de préférence).
+Tant qu'il manque, le texte « VITIB Côte d'Ivoire » s'affiche à sa place.
 
 Changer la photo : remplacer `public/photo.jpg` (carrée, 600×600), puis `npm run icons`
 pour refaire les icônes de l'application.
@@ -40,7 +43,9 @@ L'adresse publique est détectée automatiquement sur Vercel. Ailleurs, définir
 | `lib/profil.ts` | Toutes les informations de la carte |
 | `app/page.tsx` | La page de profil |
 | `app/globals.css` | Le design |
-| `app/components/ShareButton.tsx` | Bouton Partager |
+| `app/components/ShareSheet.tsx` | Bouton Partager du haut et carte avec QR code |
+| `app/components/Logo.tsx` | Logo VITIB (avec texte de secours) |
+| `app/components/ShareButton.tsx` | Bouton « Envoyer le lien » du bas de page |
 | `app/components/InstallPrompt.tsx` | Bandeau « Installer la carte » |
 | `app/manifest.ts` | Manifeste PWA (rend l'application installable) |
 | `app/contact.vcf/route.ts` | Fiche contact téléchargeable |
