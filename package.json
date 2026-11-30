@@ -1,0 +1,27 @@
+{
+  "name": "carte-visite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Carte de visite numérique installable (PWA) : Aïcha Dosso, VITIB",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "icons": "node scripts/generate-icons.mjs"
+  },
+  "dependencies": {
+    "@fontsource/poppins": "5.3.0",
+    "next": "^15.5.28",
+    "qrcode-generator": "^1.4.4",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": { "node": ">=20.9" }
+}
